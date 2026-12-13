@@ -59,6 +59,12 @@ curl -X POST localhost:8080/webhook -H 'Content-Type: application/json' -d '{
 
 # what is in the database
 python3 leadflow.py stats
+
+# the evaluation harness over the 40 labelled leads (no API key needed)
+python3 eval/run_eval.py --configs A B C
+
+# the tests
+python3 -m unittest discover -s tests -v
 ```
 
 To use a real model for extraction instead of the rules engine:
@@ -74,8 +80,9 @@ model to score too, and the code still applies the caps afterwards.
 
 ## What is in this repository
 
-This is the single-file build of the project. The same code is organised as a
-package, with the evaluation harness and the tests, in the submission package.
+This is the single-file build of the project: the workflow is one module so it runs
+without packaging, and the evaluation harness and the tests sit beside it and import
+it directly.
 
 | File | What it is |
 |---|---|
@@ -83,6 +90,8 @@ package, with the evaluation harness and the tests, in the submission package.
 | `prompts.md` | The versioned prompt pack: extraction and scoring prompts v1 and v2, both rubrics, both JSON schemas, the four message templates, and the changelog that says what changed between versions and why. |
 | `docs.md` | Mini PRD, the one-page scoring rubric, the evaluation report with confusion matrices and failure analysis, the reflection, a plain-language walkthrough, and the demo narration script. |
 | `data/leads_eval.jsonl` | The 40 labelled synthetic leads, hand-labelled before the pipeline was written. |
+| `eval/run_eval.py` | The evaluation harness: runs the whole workflow over the labelled set for one or more configurations and writes `results/eval_results.json` and `results/eval_report.md`. |
+| `tests/test_workflow.py` | 13 unit tests: idempotency, cross-channel de-duplication, opt-out, injection, sensitive handover, the message cap, status transitions, the template guardrail, PII masking, the audit log. |
 | `requirements.txt` | jsonschema and requests. The rules engine runs without either. |
 | `.env.example` | Every setting, no secrets. |
 
@@ -154,10 +163,10 @@ matters more here than a graph abstraction.
 
 ## Evaluation
 
-The harness runs the whole workflow over the 40 labelled leads in
-`data/leads_eval.jsonl` and writes a machine-readable result plus a readable report.
-Every number in the report comes from that run; the harness itself, with the
-per-config runner and the report generator, is in the submission package.
+`python3 eval/run_eval.py --configs A B C` runs the whole workflow over the 40
+labelled leads in `data/leads_eval.jsonl` and writes `results/eval_results.json` and
+`results/eval_report.md`. Every number in the report comes from that run, and running
+it again on this repository reproduces the table above exactly.
 
 | Config | Score accuracy | Hot recall | Routing accuracy |
 |---|---|---|---|
