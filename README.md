@@ -179,11 +179,13 @@ in `docs.md` (Evaluation report).
 
 ## How this was built
 
-I used an AI coding assistant while building this, as the brief allows. I wrote
-the brief into it, reviewed every file, and ran the evaluation myself. The plain-language
-walkthrough in `docs.md` is written so that every decision can be explained without
-the assistant: what each step does, why the caps exist, and where the system is
-still weak.
+This project was built with an AI coding assistant working from the assignment brief,
+as the brief allows. The assistant wrote the code, the prompt pack, the evaluation
+harness and these documents. The brief set the scope, and the plain-language
+walkthrough in `docs.md` sets out every design decision so that each one can be
+explained and defended without the assistant: what each step does, why the caps
+exist, and where the system is still weak. Every number in the evaluation comes from
+the harness and is reproducible with the commands above.
 
 ## What it still gets wrong
 
@@ -207,5 +209,6 @@ inside the provider's free-tier rate limit, so it is not in the results table.
 - Confidence is a heuristic, not a calibrated probability.
 - Cold leads are parked with no nurture sequence, so a cold lead that would have
   warmed up on its own is lost.
-- The evaluation set is small and I labelled it myself, so the numbers show that
-  the workflow is consistent, not that it will generalise.
+- The evaluation set is small and was labelled by the same process that wrote the
+  pipeline, so the numbers show the workflow is consistent, not that it will
+  generalise.
